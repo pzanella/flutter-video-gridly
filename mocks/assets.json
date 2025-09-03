@@ -1,0 +1,147 @@
+{
+  "uuid": "83cebcff-e50d-49bf-a601-c5e2bce3b7c9",
+  "lastMigration": 33,
+  "name": "Assets",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3000,
+  "hostname": "192.168.0.181",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "7f498acf-1345-44a6-9eb7-096b9a0cf57a",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "assets",
+      "responses": [
+        {
+          "uuid": "180433f5-e7ab-4a1a-b7b3-2bab0f37a81d",
+          "body": "[\n{{#each (dataRaw \"assets\")}}\n  {\n    \"id\": {{this.id}},\n    \"title\": \"{{this.title}}\",\n    \"imageUrl\": \"{{this.imageUrl}}\"\n  }{{#unless @last}},{{/unless}}\n{{/each}}\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "f55371f4-961d-46bc-b4e1-9d179111624d",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "assets/:id",
+      "responses": [
+        {
+          "uuid": "faaf30c3-5882-4280-ab81-1ec9a5fe68b1",
+          "body": "{{#with (find (dataRaw \"assets\") (object id=(parseInt (urlParam \"id\"))))}}\n  { \"videoUrl\": \"{{videoUrl}}\" }\n{{else}}\n  {{status 404}}\n  { \"message\": \"Asset not found\" }\n{{/with}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "7f498acf-1345-44a6-9eb7-096b9a0cf57a"
+    },
+    {
+      "type": "route",
+      "uuid": "f55371f4-961d-46bc-b4e1-9d179111624d"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [
+    {
+      "uuid": "14b7d10c-5f1f-499c-9035-d141ec03810c",
+      "id": "gcax",
+      "name": "assets",
+      "documentation": "",
+      "value": "[\n  {\n    \"id\": 1,\n    \"title\": \"Title 1\",\n    \"imageUrl\": \"https://picsum.photos/200/300\",\n    \"videoUrl\": \"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8\"\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Title 2\",\n    \"imageUrl\": \"https://picsum.photos/200/300\",\n    \"videoUrl\": \"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8\"\n  }\n]"
+    }
+  ],
+  "callbacks": []
+}
