@@ -3,6 +3,7 @@
 This Flutter project shows a grid of video cards. Each card has a title, image, and video playback using HLS streams. The app uses a mock API (with Mockoon) for development and can connect to a real API.
 
 ## Table of Contents
+
 - [Features](#features)
 - [Project Structure](#project-structure)
 - [Setup instructions to run locally](#setup-instructions-to-run-locally)
